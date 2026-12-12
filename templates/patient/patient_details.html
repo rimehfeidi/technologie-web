@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient }}{% endblock %}
+{% block content %}
+<h1>{{ patient }}</h1>
+<p>Nom d'utilisateur : {{ patient.username }}</p>
+<p>CIN : {{ patient.national_id }}</p>
+<p>Téléphone : {{ patient.phone }}</p>
+<p>Date de naissance : {{ patient.birth_date|date:"d/m/Y" }}</p>
+<p>Email : {{ patient.email }}</p>
+<a class="btn" href="{% url 'Account:patient_update' patient.pk %}">Modifier</a>
+<a class="btn btn-danger" href="{% url 'Account:patient_delete' patient.pk %}">Supprimer</a>
+<a class="btn" href="{% url 'Account:patient_list' %}">Retour à la liste</a>
+{% endblock %}

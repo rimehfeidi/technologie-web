@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Gestion des rendez-vous{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <a href="{% url 'Appointement:appointment_list' %}">Rendez-vous</a>
+    <a href="{% url 'Account:doctor_list' %}">Médecins</a>
+    <a href="{% url 'Account:patient_list' %}">Patients</a>
+    <a href="{% url 'Account:specialty_list' %}">Spécialités</a>
+</nav>
+
+<main>
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li>{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

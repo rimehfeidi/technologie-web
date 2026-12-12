@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer{% endblock %}
+{% block content %}
+<h1>Supprimer le médecin</h1>
+<form method="post" class="form">
+    {% csrf_token %}
+    <p>Voulez-vous vraiment supprimer <strong>{{ doctor }}</strong> ?</p>
+    <p><strong>Attention : ses rendez-vous seront aussi supprimés.</strong></p>
+    <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+    <a class="btn btn-secondary" href="{% url 'Account:doctor_list' %}">Annuler</a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h1>Rendez-vous du {{ appointment.appointment_date|date:"d/m/Y H:i" }}</h1>
+<p>Médecin : <a href="{% url 'Account:doctor_detail' appointment.doctor.pk %}">{{ appointment.doctor }}</a></p>
+<p>Patient : <a href="{% url 'Account:patient_detail' appointment.patient.pk %}">{{ appointment.patient }}</a></p>
+<p>Durée : {{ appointment.duration_minutes }} minutes</p>
+<p>Statut : {{ appointment.get_status_display }}</p>
+<p>Motif : {{ appointment.reason|linebreaksbr }}</p>
+<p>Ordonnance : {% if appointment.prescription %}<a href="{{ appointment.prescription.url }}" target="_blank">Télécharger le PDF</a>{% else %}—{% endif %}</p>
+<p>Créé le : {{ appointment.created_at|date:"d/m/Y H:i" }}</p>
+<p>Modifié le : {{ appointment.updated_at|date:"d/m/Y H:i" }}</p>
+<a class="btn" href="{% url 'Appointement:appointment_update' appointment.pk %}">Modifier</a>
+<a class="btn btn-danger" href="{% url 'Appointement:appointment_delete' appointment.pk %}">Supprimer</a>
+<a class="btn" href="{% url 'Appointement:appointment_list' %}">Retour à la liste</a>
+{% endblock %}

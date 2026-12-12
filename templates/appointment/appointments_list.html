@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h1>Rendez-vous</h1>
+<p><a class="btn" href="{% url 'Appointement:appointment_create' %}">Ajouter</a></p>
+<table class="table">
+    <tr><th>Date</th><th>Médecin</th><th>Patient</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
+    {% for appointment in appointments %}
+    <tr>
+        <td>{{ appointment.appointment_date|date:"d/m/Y H:i" }}</td>
+        <td>{{ appointment.doctor }}</td>
+        <td>{{ appointment.patient }}</td>
+        <td>{{ appointment.duration_minutes }} min</td>
+        <td>{{ appointment.get_status_display }}</td>
+        <td>
+            <a class="btn" href="{% url 'Appointement:appointment_detail' appointment.pk %}">Voir</a>
+            <a class="btn" href="{% url 'Appointement:appointment_update' appointment.pk %}">Modifier</a>
+            <a class="btn btn-danger" href="{% url 'Appointement:appointment_delete' appointment.pk %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Aucun rendez-vous pour le moment.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Médecin{% endblock %}
+{% block content %}
+<h1>{% if object %}Modifier le médecin{% else %}Ajouter un médecin{% endif %}</h1>
+<form method="post" class="form">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn">Enregistrer</button>
+    <a class="btn btn-secondary" href="{% url 'Account:doctor_list' %}">Annuler</a>
+</form>
+{% endblock %}

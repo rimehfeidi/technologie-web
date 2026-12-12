@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+<h1>Médecins</h1>
+<p><a class="btn" href="{% url 'Account:doctor_create' %}">Ajouter</a></p>
+<table class="table">
+    <tr><th>Prénom</th><th>Nom</th><th>N° d'ordre</th><th>Téléphone</th><th>Spécialités</th><th>Actions</th></tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.license_number }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>{% for s in doctor.specialties.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td>
+            <a class="btn" href="{% url 'Account:doctor_detail' doctor.pk %}">Voir</a>
+            <a class="btn" href="{% url 'Account:doctor_update' doctor.pk %}">Modifier</a>
+            <a class="btn btn-danger" href="{% url 'Account:doctor_delete' doctor.pk %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Aucun médecin pour le moment.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

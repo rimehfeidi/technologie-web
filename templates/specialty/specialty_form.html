@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Spécialité{% endblock %}
+{% block content %}
+<h1>{% if object %}Modifier la spécialité{% else %}Ajouter une spécialité{% endif %}</h1>
+<form method="post" class="form">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn">Enregistrer</button>
+    <a class="btn btn-secondary" href="{% url 'Account:specialty_list' %}">Annuler</a>
+</form>
+{% endblock %}

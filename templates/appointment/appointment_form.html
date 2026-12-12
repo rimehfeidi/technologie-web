@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h1>{% if object %}Modifier le rendez-vous{% else %}Ajouter un rendez-vous{% endif %}</h1>
+{# enctype multipart obligatoire pour envoyer le fichier PDF (ordonnance) #}
+<form method="post" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    {% include 'includes/form_fields.html' %}
+    <button type="submit" class="btn">Enregistrer</button>
+    <a class="btn btn-secondary" href="{% url 'Appointement:appointment_list' %}">Annuler</a>
+</form>
+{% endblock %}

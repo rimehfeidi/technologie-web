@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Spécialités{% endblock %}
+{% block content %}
+<h1>Spécialités</h1>
+<p><a class="btn" href="{% url 'Account:specialty_create' %}">Ajouter</a></p>
+<table class="table">
+    <tr><th>Nom</th><th>Actions</th></tr>
+    {% for specialty in specialties %}
+    <tr>
+        <td>{{ specialty.name }}</td>
+        <td>
+            <a class="btn" href="{% url 'Account:specialty_detail' specialty.pk %}">Voir</a>
+            <a class="btn" href="{% url 'Account:specialty_update' specialty.pk %}">Modifier</a>
+            <a class="btn btn-danger" href="{% url 'Account:specialty_delete' specialty.pk %}">Supprimer</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="2">Aucune spécialité pour le moment.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

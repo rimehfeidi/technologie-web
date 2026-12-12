@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor }}{% endblock %}
+{% block content %}
+<h1>{{ doctor }}</h1>
+<p>Nom d'utilisateur : {{ doctor.username }}</p>
+<p>Numéro d'ordre : {{ doctor.license_number }}</p>
+<p>Téléphone : {{ doctor.phone }}</p>
+<p>Email : {{ doctor.email }}</p>
+<p>Spécialités : {% for s in doctor.specialties.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
+<a class="btn" href="{% url 'Account:doctor_update' doctor.pk %}">Modifier</a>
+<a class="btn btn-danger" href="{% url 'Account:doctor_delete' doctor.pk %}">Supprimer</a>
+<a class="btn" href="{% url 'Account:doctor_list' %}">Retour à la liste</a>
+{% endblock %}
