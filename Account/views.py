@@ -1,8 +1,10 @@
+from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, DetailView, ListView, UpdateView
 
-from .forms import DoctorForm, PatientForm, SpecialtyForm
+from .forms import DoctorForm, InscriptionPatientForm, PatientForm, SpecialtyForm
 from .models import Doctor, Patient, Specialty
 
 
@@ -136,3 +138,19 @@ class PatientDeleteView(SuccessMessageMixin, DeleteView):
     context_object_name = 'patient'
     success_url = reverse_lazy('Account:patient_list')
     success_message = "Le patient a été supprimé."
+
+
+# ============================ Inscription ============================
+
+def register(request):
+    """Page d'inscription : un patient crée lui-même son compte.
+    UserCreationForm vérifie les deux mots de passe et les enregistre hachés."""
+    if request.method == 'POST':
+        form = InscriptionPatientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Compte créé. Vous pouvez vous connecter.")
+            return redirect('Account:login')
+    else:
+        form = InscriptionPatientForm()
+    return render(request, 'register.html', {'form': form})

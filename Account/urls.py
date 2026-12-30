@@ -1,10 +1,16 @@
 from django.urls import path
+from django.contrib.auth import views as auth_views
 
 from . import views
 
 app_name = 'Account'
 
 urlpatterns = [
+    # Authentification
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('register/', views.register, name='register'),
+
     # Spécialités
     path('specialties/', views.SpecialtyListView.as_view(), name='specialty_list'),
     path('specialties/create/', views.SpecialtyCreateView.as_view(), name='specialty_create'),

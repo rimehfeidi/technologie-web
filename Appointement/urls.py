@@ -1,10 +1,10 @@
-from django.urls import path
-
+from django.urls import path 
 from . import views
 
 app_name = 'Appointement'
 
 urlpatterns = [
+    
     path('welcome/', views.welcome, name='Appointement_welcome'),
 
     path('list/', views.AppointmentListView.as_view(), name='appointment_list'),

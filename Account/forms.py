@@ -1,8 +1,34 @@
 from django import forms
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.forms import UserCreationForm
 
 from .models import Doctor, Patient, Specialty
 
+
+# --- Inscription d'un patient (le patient crée lui-même son compte) ---------
+
+class InscriptionPatientForm(UserCreationForm):
+    """
+    UserCreationForm ajoute automatiquement les champs « Mot de passe »
+    et « Confirmation », vérifie qu'ils sont identiques et enregistre
+    le mot de passe haché.
+    """
+
+    class Meta:
+        model = Patient
+        fields = ('username', 'email', 'national_id', 'first_name', 'last_name', 'phone', 'birth_date')
+        labels = {
+            'username': "Nom d'utilisateur",
+            'first_name': 'Prénom',
+            'last_name': 'Nom',
+            'national_id': 'CIN (8 chiffres)',
+            'phone': 'Téléphone (8 chiffres)',
+            'birth_date': 'Date de naissance',
+        }
+        widgets = {'birth_date': forms.DateInput(attrs={'type': 'date'})}
+
+
+# --- Spécialité --------------------------------------------------------------
 
 class SpecialtyForm(forms.ModelForm):
     class Meta:
@@ -10,9 +36,8 @@ class SpecialtyForm(forms.ModelForm):
         fields = ['name']
         labels = {'name': 'Nom de la spécialité'}
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
 
+# --- Partie commune à Doctor et Patient (CRUD) -------------------------------
 
 class UserPasswordFormMixin(forms.ModelForm):
     """
@@ -55,6 +80,8 @@ class UserPasswordFormMixin(forms.ModelForm):
         return user
 
 
+# --- Médecin -----------------------------------------------------------------
+
 class DoctorForm(UserPasswordFormMixin):
     field_order = ['username', 'first_name', 'last_name', 'email', 'password',
                    'license_number', 'phone', 'specialties']
@@ -74,6 +101,8 @@ class DoctorForm(UserPasswordFormMixin):
         }
 
 
+# --- Patient -----------------------------------------------------------------
+
 class PatientForm(UserPasswordFormMixin):
     field_order = ['username', 'first_name', 'last_name', 'email', 'password',
                    'national_id', 'phone', 'birth_date']
@@ -91,6 +120,3 @@ class PatientForm(UserPasswordFormMixin):
             'phone': 'Téléphone (8 chiffres)',
             'birth_date': 'Date de naissance',
         }
-
-
-

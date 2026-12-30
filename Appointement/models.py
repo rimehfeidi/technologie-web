@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError
-from django.core.validators import FileExtensionValidator
+from django.core.validators import FileExtensionValidator, MinValueValidator  # ← modifié
 from django.db import models
 from django.utils import timezone
 
@@ -22,7 +22,10 @@ class Appointment(models.Model):
         choices=Status.choices,
         default=Status.PENDING,
     )
-    duration_minutes = models.PositiveIntegerField(default=30)
+    duration_minutes = models.PositiveIntegerField(
+        default=30,
+        validators=[MinValueValidator(1, message="La durée doit être d'au moins 1 minute.")],  # ← ajouté
+    )
     appointment_date = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

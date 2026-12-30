@@ -11,6 +11,21 @@
     <a href="{% url 'Account:doctor_list' %}">Médecins</a>
     <a href="{% url 'Account:patient_list' %}">Patients</a>
     <a href="{% url 'Account:specialty_list' %}">Spécialités</a>
+    {% if user.is_authenticated %}
+        <span style="color: white;">Connecté en tant que {{ user.username }}</span>
+
+        {# Django 5 : la déconnexion doit se faire en POST, pas avec un simple lien #}
+        <form method="post" action="{% url 'Account:logout' %}" style="display: inline; margin: 0;">
+            {% csrf_token %}
+            <button type="submit"
+                    style="background: none; border: none; padding: 0; cursor: pointer;
+                           color: white; font-weight: bold; font-size: inherit; font-family: inherit;">
+                Se déconnecter
+            </button>
+        </form>
+    {% else %}
+        <a href="{% url 'Account:login' %}">Se connecter</a>
+    {% endif %}
 </nav>
 
 <main>
